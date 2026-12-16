@@ -1,0 +1,20 @@
+class Solution {
+    public int rob(int[] nums) {
+        // return solveUsingRec(nums, 0);
+        int dp[] = new int[nums.length];
+        Arrays.fill(dp, -1);
+        return solveUsingDP(nums, 0, dp);
+    }
+
+    public int solveUsingDP(int[] nums, int idx, int[] dp) {
+        if (idx >= nums.length) return 0;
+        if (dp[idx] != -1) return dp[idx];
+        dp[idx] = Math.max(nums[idx]+solveUsingDP(nums, idx+2, dp), solveUsingDP(nums, idx+1, dp));
+        return dp[idx];
+    }
+
+    public int solveUsingRec(int[] nums, int idx) {
+        if (idx >= nums.length) return 0;
+        return Math.max(nums[idx]+solveUsingRec(nums, idx+2), solveUsingRec(nums, idx+1));
+    }
+}
